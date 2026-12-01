@@ -1,6 +1,7 @@
 # CI contract: how THIS project does each standard step. The workflow (.github/workflows/release.yml) is generated from it:
-# after editing, run `corral ci sync`. One of run | script | use | skip per step. See `corral help ci`.
-version: 1
+# after editing, run `corral ci sync`. One of run | script | use | skip per step; each track runs the steps with its own on top. See `corral help ci`.
+version: 2
+kind: node
 environments:
   alpha: staging
   beta: staging
@@ -34,8 +35,6 @@ steps:
     use: ci/lib/secrets
   sbom:
     skip: "not requested (corral ci add <name> turns it on)"
-  deliver:
-    run: "echo 'the site is the deliverable: the documentation job builds it and the pages job publishes it to GitHub Pages'"
   docs:
     use: ci/lib/docs-site
     with:
@@ -44,3 +43,8 @@ steps:
       build: npm run build
       output: dist
       node-version: "22"
+tracks:
+  main:
+    steps:
+      deliver:
+        run: "echo 'the site is the deliverable: the documentation job builds it and the pages job publishes it to GitHub Pages'"
