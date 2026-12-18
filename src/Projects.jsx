@@ -32,7 +32,7 @@ function Project({ project }) {
 export default function Projects() {
   const { t } = useI18n();
   return (
-    <section className="section" aria-labelledby="projects-title">
+    <section className="section" id="projects" aria-labelledby="projects-title">
       <div className="section-head">
         <h2 id="projects-title">{t('projects.title')}</h2>
         <p>{t('projects.lede')}</p>

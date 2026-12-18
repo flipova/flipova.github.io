@@ -5,7 +5,7 @@ import { services } from './links.js';
 export default function Services() {
   const { t } = useI18n();
   return (
-    <section className="section" aria-labelledby="services-title">
+    <section className="section" id="services" aria-labelledby="services-title">
       <div className="section-head">
         <h2 id="services-title">{t('services.title')}</h2>
         <p>{t('services.lede')}</p>

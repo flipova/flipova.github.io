@@ -8,7 +8,6 @@
 #
 #   install   the command shown and copied on the page
 #   docs      the documentation site, when there is one
-#   releases  the GitHub repository whose releases the page lists
 site:
   url: https://flipova.github.io
   source: https://github.com/flipova/flipova.github.io
@@ -24,13 +23,14 @@ projects:
     docs: https://flipova.github.io/foundation/
     source: https://github.com/flipova/foundation
     npm: https://www.npmjs.com/package/@flipova/foundation
-    releases: flipova/foundation
   # Corral joins this list once its public version exists.
 
 services:
   - id: website
     url: https://flipova.fr
-  - id: flippa
-    url: https://flipova.fr/flippa
+  - id: ai
+    url: https://ai.flipova.fr
+  - id: assets
+    url: https://assets.flipova.fr
   - id: github
     url: https://github.com/flipova

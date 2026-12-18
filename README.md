@@ -12,6 +12,13 @@ It is a static React and Vite site. Addresses and texts are written once:
 | every displayed text (French and English) | `@flipova/languages`, surface `developers` |
 | logo, fonts, colours of both themes (styling only) | `@flipova/assets` |
 
+## Its place among the Flipova repositories
+
+With the brand guidelines site of `flipova.assets`, the portal is one of the two **references of the Flipova style**:
+`@flipova/frontend` copies their look so every app looks the same. The portal therefore never depends on the kit (that
+would make it copy itself): it reads the theme from `@flipova/assets` and its texts from `@flipova/languages`, directly.
+`tests/dependencies.test.js` fails if it ever declares or imports anything else from Flipova.
+
 ## Work on it
 
 ```bash

@@ -28,10 +28,7 @@ describe('links.yaml shows only what is public', () => {
   });
 
   it('only lists open source repositories of the flipova organization, by their public address', () => {
-    for (const p of projects) {
-      expect(p.source, p.id).toMatch(/^https:\/\/github\.com\/flipova\/[\w.-]+$/);
-      if (p.releases) expect(p.source, p.id).toBe(`https://github.com/${p.releases}`);
-    }
+    for (const p of projects) expect(p.source, p.id).toMatch(/^https:\/\/github\.com\/flipova\/[\w.-]+$/);
   });
 
   it('is installable from a public registry: the command names the package', () => {
@@ -88,7 +85,7 @@ describe('the page', () => {
       expect(html, p.id).toContain(`href="${p.source}"`);
       if (p.docs) expect(html, p.id).toContain(`href="${p.docs}"`);
       if (p.install) expect(html, p.id).toContain(p.install);
-      if (p.releases) expect(html, p.id).toContain(`href="https://github.com/${p.releases}/releases"`);
+      if (p.npm) expect(html, p.id).toContain(`${p.npm}?activeTab=versions`);
     }
     for (const s of services) expect(html, s.id).toContain(`href="${s.url}"`);
   });
@@ -104,30 +101,36 @@ describe('the page', () => {
 });
 
 describe('the releases', () => {
-  const release = (tag, extra = {}) => ({ tag_name: tag, name: tag, html_url: `https://github.com/flipova/foundation/releases/tag/${tag}`, published_at: '2026-11-10T10:00:00Z', prerelease: false, draft: false, ...extra });
+  const meta = (time) => ({ time });
 
-  it('keeps tag, name, date, prerelease and address, drops drafts and foreign addresses, and caps the list', () => {
-    const json = [release('v2.4.4'), release('v2.4.4-rc.1', { prerelease: true }), release('v0', { draft: true }), release('v1', { html_url: 'https://evil.example/x' }), release('v3'), release('v4'), release('v5'), release('v6')];
+  it('keeps the most recent versions, drops the created/modified markers, flags prereleases and caps the list', () => {
+    const json = meta({ created: '2026-01-01T00:00:00Z', modified: '2026-12-03T00:00:00Z', '3.2.1': '2026-12-03T10:00:00Z', '3.2.0': '2026-12-03T09:00:00Z', '3.1.1': '2026-12-01T10:00:00Z', '3.1.0-rc.1': '2026-11-20T10:00:00Z', '3.1.0': '2026-11-16T10:00:00Z' });
     const parsed = parseReleases(json, 3);
-    expect(parsed.map((r) => r.tag)).toEqual(['v2.4.4', 'v2.4.4-rc.1', 'v3']);
-    expect(parsed[1].prerelease).toBe(true);
-    expect(parseReleases({ message: 'rate limit' })).toEqual([]);
+    expect(parsed.map((r) => r.version)).toEqual(['3.2.1', '3.2.0', '3.1.1']);
+    expect(parseReleases(meta({ '1.0.0-rc.1': '2026-11-20T10:00:00Z' }))[0].prerelease).toBe(true);
+    expect(parseReleases({})).toEqual([]);
+    expect(parseReleases(null)).toEqual([]);
   });
 
-  it('asks GitHub once, then answers from the session cache for ten minutes', async () => {
+  it('asks the npm registry once, then answers from the session cache for ten minutes', async () => {
     const store = new Map();
     const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
     let calls = 0;
-    const fetchImpl = async (url) => { calls += 1; expect(url).toBe('https://api.github.com/repos/flipova/foundation/releases?per_page=5'); return { ok: true, json: async () => [release('v2.4.4')] }; };
-    expect((await fetchReleases('flipova/foundation', { fetchImpl, storage, now: 1000 }))[0].tag).toBe('v2.4.4');
-    await fetchReleases('flipova/foundation', { fetchImpl, storage, now: 1000 + 60_000 });
+    const fetchImpl = async (url) => {
+      calls += 1;
+      expect(url).toBe('https://registry.npmjs.org/@flipova%2Ffoundation');
+      return { ok: true, json: async () => meta({ '3.2.1': '2026-12-03T10:00:00Z' }) };
+    };
+    const first = await fetchReleases('@flipova/foundation', { fetchImpl, storage, now: 1000 });
+    expect(first[0]).toMatchObject({ version: '3.2.1', url: 'https://www.npmjs.com/package/@flipova/foundation/v/3.2.1' });
+    await fetchReleases('@flipova/foundation', { fetchImpl, storage, now: 1000 + 60_000 });
     expect(calls).toBe(1);
-    await fetchReleases('flipova/foundation', { fetchImpl, storage, now: 1000 + 11 * 60_000 });
+    await fetchReleases('@flipova/foundation', { fetchImpl, storage, now: 1000 + 11 * 60_000 });
     expect(calls).toBe(2);
   });
 
-  it('fails loudly when GitHub does not answer, so the page can say so', async () => {
-    await expect(fetchReleases('flipova/foundation', { fetchImpl: async () => ({ ok: false, status: 403 }) })).rejects.toThrow(/403/);
+  it('fails loudly when the registry does not answer, so the page can say so', async () => {
+    await expect(fetchReleases('@flipova/foundation', { fetchImpl: async () => ({ ok: false, status: 403 }) })).rejects.toThrow(/403/);
   });
 });
 

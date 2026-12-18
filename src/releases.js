@@ -1,27 +1,34 @@
-const API = 'https://api.github.com';
+const REGISTRY = 'https://registry.npmjs.org';
+const SITE = 'https://www.npmjs.com';
 const TTL = 10 * 60 * 1000;
 
-/** The part of a GitHub release the page shows: tag, name, date, prerelease, address. Drafts are never public, but are dropped anyway. */
-export function parseReleases(json, limit = 5) {
-  if (!Array.isArray(json)) return [];
-  return json
-    .filter((r) => r && !r.draft && typeof r.tag_name === 'string' && typeof r.html_url === 'string' && r.html_url.startsWith('https://github.com/'))
+/** The versions of a package the page shows, newest first: version, date, prerelease. `created`/`modified` are not versions. */
+export function parseReleases(meta, limit = 5) {
+  const time = meta?.time;
+  if (!time || typeof time !== 'object') return [];
+  return Object.keys(time)
+    .filter((version) => version !== 'created' && version !== 'modified')
+    .map((version) => ({ version, date: typeof time[version] === 'string' ? time[version] : null, prerelease: version.includes('-') }))
+    .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')))
     .slice(0, limit)
-    .map((r) => ({ tag: r.tag_name, name: r.name || r.tag_name, date: r.published_at ?? r.created_at ?? null, prerelease: Boolean(r.prerelease), url: r.html_url }));
+    .map((r) => ({ ...r, name: r.version }));
 }
 
-/** The latest releases of a repository (`owner/name`): from the session's cache when recent, else from the public GitHub API. Throws when unreadable. */
-export async function fetchReleases(repo, { fetchImpl = fetch, storage = null, now = Date.now(), limit = 5 } = {}) {
-  const key = `flipova-releases:${repo}`;
+/** The address of a version on the npm site. */
+export const npmVersionUrl = (pkg, version) => `${SITE}/package/${pkg}/v/${version}`;
+
+/** The latest versions of a package (`@scope/name` or `name`): from the session's cache when recent, else from the public npm registry. Throws when unreadable. */
+export async function fetchReleases(pkg, { fetchImpl = fetch, storage = null, now = Date.now(), limit = 5 } = {}) {
+  const key = `flipova-npm:${pkg}`;
   try {
     const hit = JSON.parse(storage?.getItem(key) ?? 'null');
     if (hit && now - hit.at < TTL) return hit.releases;
   } catch {
     /* an unreadable cache is no cache */
   }
-  const response = await fetchImpl(`${API}/repos/${repo}/releases?per_page=${limit}`, { headers: { Accept: 'application/vnd.github+json' } });
-  if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
-  const releases = parseReleases(await response.json(), limit);
+  const response = await fetchImpl(`${REGISTRY}/${pkg.replace('/', '%2F')}`, { headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error(`npm answered ${response.status}`);
+  const releases = parseReleases(await response.json(), limit).map((r) => ({ ...r, url: npmVersionUrl(pkg, r.version) }));
   try {
     storage?.setItem(key, JSON.stringify({ at: now, releases }));
   } catch {
