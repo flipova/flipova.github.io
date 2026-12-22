@@ -9,6 +9,8 @@
 #   install   the command shown and copied on the page
 #   docs      the documentation site, when there is one
 #   releases  the GitHub repository whose releases the page lists
+#   download  the file of the latest release offered for download (its extension: .vsix)
+#   screens   screenshots shown with the project (https addresses)
 site:
   url: https://flipova.github.io
   source: https://github.com/flipova/flipova.github.io
@@ -25,7 +27,18 @@ projects:
     source: https://github.com/flipova/foundation
     npm: https://www.npmjs.com/package/@flipova/foundation
     releases: flipova/foundation
-  # Corral joins this list once its public version exists.
+  - id: corral
+    docs: https://flipova.github.io/corral/
+    source: https://github.com/flipova/corral
+    releases: flipova/corral
+    download: .vsix
+    screens:
+      - https://raw.githubusercontent.com/flipova/corral/main/media/screens/home-light.png
+      - https://raw.githubusercontent.com/flipova/corral/main/media/screens/fleet-light.png
+      - https://raw.githubusercontent.com/flipova/corral/main/media/screens/branches-graph-light.png
+      - https://raw.githubusercontent.com/flipova/corral/main/media/screens/ci-light.png
+      - https://raw.githubusercontent.com/flipova/corral/main/media/screens/releases-light.png
+      - https://raw.githubusercontent.com/flipova/corral/main/media/screens/documents-editor-light.png
 
 services:
   - id: website
