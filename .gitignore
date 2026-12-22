@@ -7,3 +7,6 @@ dist/
 .env.local
 .env.*.local
 !.env.example
+
+# environment files: the values live in the Corral vault
+.env.*

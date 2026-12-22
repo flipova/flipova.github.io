@@ -9,7 +9,6 @@
     "vite",
     "javascript"
   ],
-  "version": "1.0.0",
   "channel": "stable",
   "license": "MIT",
   "lifecycle": "active",
