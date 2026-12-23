@@ -41,6 +41,8 @@ projects:
       - https://raw.githubusercontent.com/flipova/corral/main/media/screens/documents-editor-light.png
 
 services:
+  - id: api
+    url: https://flipova.github.io/api-reference/
   - id: website
     url: https://flipova.fr
   - id: flippa
