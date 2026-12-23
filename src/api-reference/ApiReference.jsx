@@ -8,6 +8,15 @@ import { BASE, byTag, constraints, example, fields, operations, resolve, samples
 const KEYS_URL = 'https://accounts.flipova.com/developer';
 const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Decodes the HTML entities marked writes in inline text (&#39; &quot; &amp; &lt; &gt; and numeric ones). */
+export function decodeEntities(text) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === '#') { const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1)); return Number.isFinite(n) ? String.fromCodePoint(n) : m; }
+    return named[e.toLowerCase()] ?? m;
+  });
+}
+
 /** Markdown of a guide to HTML: links between guides stay in the page (#/slug), headings get anchors for the contents. */
 export function renderGuide(markdown, slugs) {
   const headings = [];
@@ -16,8 +25,10 @@ export function renderGuide(markdown, slugs) {
     renderer: {
       heading({ tokens, depth }) {
         const text = this.parser.parseInline(tokens);
-        const id = slugify(text.replace(/<[^>]+>/g, ''));
-        if (depth === 2) headings.push({ id, text: text.replace(/<[^>]+>/g, '') });
+        // the contents show plain text: tags removed, entities (&#39; &amp;…) decoded, React escapes it again
+        const plain = decodeEntities(text.replace(/<[^>]+>/g, ''));
+        const id = slugify(plain);
+        if (depth === 2) headings.push({ id, text: plain });
         return `<h${depth} id="${id}">${text}</h${depth}>`;
       },
       link({ href, tokens }) {
