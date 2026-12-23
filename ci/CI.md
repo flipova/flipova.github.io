@@ -135,7 +135,7 @@ Corral ships 21 sub-workflows. `corral ci add <name>` copies one into `ci/lib/<n
 | `npm-publish-private` | `deliver` | github | Private npm publication (npmjs) |
 | `publish-github-packages` | `deliver` | github | Private npm publication (GitHub Packages) |
 | `sbom` | `sbom` | github, gitlab | Software bill of materials (Syft) |
-| `secrets` | `secrets` | github, gitlab | Secret scan (detect-secrets) |
+| `secrets` | `secrets` | github, gitlab | Secret scan (gitleaks) |
 | `semgrep` | `sast` | github, gitlab | Static analysis (Semgrep) |
 | `supabase-db` | `db` | github | Supabase database (migrations, lint, pgTAP, types) |
 | `supabase-deploy` | `deliver` | github | Supabase deployment (migrations and Edge Functions) |
@@ -699,9 +699,9 @@ steps:
       format: cyclonedx-json
 ```
 
-### `secrets`, Secret scan (detect-secrets)
+### `secrets`, Secret scan (gitleaks)
 
-Fails when something that looks like a credential is committed (keys, tokens, passwords). Prints the file, the line and the kind, never the value. Mark a false positive with a `pragma: allowlist secret` comment on its line.
+Fails when something that looks like a credential is committed, with gitleaks (provider keys, private keys, and a generic detector that needs a word such as key, token or secret next to a random-looking value). Prints the file, the line and the rule, never the value. The release archive of gitleaks is checked against its checksums before it runs. Settled by a `gitleaks:allow` comment on the line (`pragma: allowlist secret` still works), a fingerprint in `.gitleaksignore`, or the `test-data` and `skip-entropy` globs of ci/secrets.yml.
 
 | Property | Value |
 | --- | --- |
