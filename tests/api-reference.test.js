@@ -44,4 +44,9 @@ describe('the API reference', () => {
     expect(html).toContain('href="#/cles"');
     expect(headings).toEqual([{ id: 'un-titre', text: 'Un titre' }]);
   });
+
+  it('shows apostrophes of headings as text in the contents, not as entities', () => {
+    const { headings } = renderGuide("## Ce que l'API expose", new Set());
+    expect(headings[0].text).toBe("Ce que l'API expose");
+  });
 });
