@@ -1,3 +1,5 @@
+[![Translate](https://img.shields.io/badge/translate-this_page-555?style=flat-square&logo=googletranslate&logoColor=white)](https://translate.google.com/translate?sl=auto&u=https%3A%2F%2Fgithub.com%2Fflipova%2Fflipova.github.io%2Fblob%2Fmain%2FREADME.md)
+
 # flipova.github.io
 
 The developer portal of Flipova, published at <https://flipova.github.io>: the open source projects Flipova

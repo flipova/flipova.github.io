@@ -32,6 +32,10 @@ tracks:
         run: npm run lint
       typecheck:
         skip: plain JavaScript, no type checker
+      # every Markdown file of this public repository opens in a translator (badge at the top)
+      codegen:
+        run: "node scripts/translate-badges.cjs --check\n"
+        fix: "node scripts/translate-badges.cjs\n"
       test:
         run: npm test
       build:
