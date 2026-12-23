@@ -1,4 +1,4 @@
-# corral-ci-lib npm-update-scoped v1 sha256:93df57c0d2e455b5
+# corral-ci-lib npm-update-scoped v1 sha256:b475f44c2c56670a
 name: npm-update-scoped
 description: 'Brings the dependencies whose name matches a pattern (default ^@flipova/) to the version published under a tag (default latest), right after the install. Kept as they are with keep: true or [keep versions] in the last commit message. Never blocks.'
 inputs:
@@ -12,7 +12,7 @@ inputs:
     description: 'Per-package tags, separated by spaces: @flipova/backend=rc @flipova/frontend=latest'
     default: ''
   keep:
-    description: 'true: keep the versions of package-lock.json (pass ${{ vars.CORRAL_KEEP_VERSIONS }})'
+    description: 'true: keep the versions of package-lock.json (pass the repository variable CORRAL_KEEP_VERSIONS)'
     default: 'false'
   working-directory:
     description: 'Folder holding package.json'
