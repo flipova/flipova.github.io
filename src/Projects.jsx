@@ -38,14 +38,15 @@ function Download({ project }) {
   );
 }
 
-/** Opens the page of the extension in VS Code (vscode:extension/<publisher.name>), where it installs in one click. */
-function InstallInVsCode({ id }) {
+/** The page of the extension on Open VSX (open-vsx.org/extension/<publisher>/<name>): install from there or from the editor. */
+function OpenVsx({ id }) {
   const { t } = useI18n();
-  const label = t('actions.installVsCode');
+  const [publisher, name] = id.split('.');
+  const label = t('actions.openVsx');
   return (
-    <a className="button secondary" href={`vscode:extension/${id}`}>
+    <a className="button secondary" href={`https://open-vsx.org/extension/${publisher}/${name}`}>
       <Icon name="code" />
-      {label === 'actions.installVsCode' ? 'Install in VS Code' : label}
+      {label === 'actions.openVsx' ? 'Open on Open VSX' : label}
     </a>
   );
 }
@@ -81,7 +82,7 @@ function Project({ project }) {
         {(project.download && project.releases) || project.vscode ? (
           <div className="button-row">
             {project.download && project.releases ? <Download project={project} /> : null}
-            {project.vscode ? <InstallInVsCode id={project.vscode} /> : null}
+            {project.vscode ? <OpenVsx id={project.vscode} /> : null}
           </div>
         ) : null}
         <ul className="links">
