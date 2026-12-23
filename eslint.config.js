@@ -3,7 +3,7 @@ import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default [
-  { ignores: ['dist/', 'node_modules/', '.vite/'] },
+  { ignores: ['dist/', 'node_modules/', '.vite/', 'scripts/translate-badges.cjs'] },
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx}'],
