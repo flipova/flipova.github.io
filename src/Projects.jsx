@@ -31,9 +31,21 @@ function Download({ project }) {
   }, [project.releases, project.download]);
   const href = file?.url ?? `https://github.com/${project.releases}/releases/latest`;
   return (
-    <a className="button" href={href} download={file ? file.name : undefined}>
+    <a className="button" href={href} download={file ? file.name : undefined} title={file ? file.name : undefined}>
       <Icon name="package" />
-      {file ? `${t('actions.download')} (${file.name})` : t('actions.downloadLatest')}
+      {file ? t('actions.download') : t('actions.downloadLatest')}
+    </a>
+  );
+}
+
+/** Opens the page of the extension in VS Code (vscode:extension/<publisher.name>), where it installs in one click. */
+function InstallInVsCode({ id }) {
+  const { t } = useI18n();
+  const label = t('actions.installVsCode');
+  return (
+    <a className="button secondary" href={`vscode:extension/${id}`}>
+      <Icon name="code" />
+      {label === 'actions.installVsCode' ? 'Install in VS Code' : label}
     </a>
   );
 }
@@ -66,7 +78,12 @@ function Project({ project }) {
       </div>
       <div className="row-actions">
         {project.install ? <CopyCommand command={project.install} /> : null}
-        {project.download && project.releases ? <Download project={project} /> : null}
+        {(project.download && project.releases) || project.vscode ? (
+          <div className="button-row">
+            {project.download && project.releases ? <Download project={project} /> : null}
+            {project.vscode ? <InstallInVsCode id={project.vscode} /> : null}
+          </div>
+        ) : null}
         <ul className="links">
           {project.docs ? (
             <li><a href={project.docs}><Icon name="book" />{t('actions.docs')}{hidden}</a></li>
