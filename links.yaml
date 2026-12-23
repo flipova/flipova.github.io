@@ -32,6 +32,8 @@ projects:
     source: https://github.com/flipova/corral
     releases: flipova/corral
     download: .vsix
+    # opens the page of the extension in VS Code (Marketplace id publisher.name), one click to install
+    vscode: Flipova.corral
     screens:
       - https://raw.githubusercontent.com/flipova/corral/main/media/screens/home-light.png
       - https://raw.githubusercontent.com/flipova/corral/main/media/screens/fleet-light.png
