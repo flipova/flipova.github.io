@@ -5,7 +5,7 @@ import logoOnDark from '@flipova/assets/visuals/logos/flipova-inline-color-on-da
 import { locales, useI18n } from '../i18n.js';
 import { BASE, byTag, constraints, example, fields, operations, resolve, samples, scopeOf, search, typeOf } from './openapi.js';
 
-const KEYS_URL = 'https://accounts.flipova.com/developer';
+const KEYS_URL = 'https://accounts.flipova.fr/developer';
 const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** Decodes the HTML entities marked writes in inline text (&#39; &quot; &amp; &lt; &gt; and numeric ones). */
