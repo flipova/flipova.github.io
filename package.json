@@ -16,7 +16,7 @@
   "dependencies": {
     "@flipova/assets": "git+https://github.com/flipova/flipova.assets.git#main",
     "@flipova/languages": "git+https://github.com/flipova/flipova.languages.git#main",
-    "marked": "^16.4.2",
+    "marked": "^18.4.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
