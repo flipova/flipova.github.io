@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { flipovaPwa } from '@flipova/assets/tools/assets/pwa.mjs';
 import react from '@vitejs/plugin-react';
 import { parse } from 'yaml';
 
@@ -55,7 +56,7 @@ function apiReference() {
 }
 
 export default defineConfig({
-  plugins: [react(), links(), apiReference()],
+  plugins: [react(), flipovaPwa({ service: 'developers', description: 'Les projets, la documentation et l’API de Flipova.' }), links(), apiReference()],
   build: { rollupOptions: { input: { main: 'index.html', api: 'api-reference/index.html' } } },
   base: '/',
   test: {
