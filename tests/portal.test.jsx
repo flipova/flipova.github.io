@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import { dictionaries, locales, sourceLocale } from '@flipova/languages/developers';
+import { dictionaries, locales } from '@flipova/languages/developers';
 import App from '../src/App.jsx';
 import { I18nProvider, initialLocale } from '../src/i18n.js';
 import { hero, projectById, projects, services, site } from '../src/links.js';
