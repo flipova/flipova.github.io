@@ -1,7 +1,7 @@
 import { Marked } from 'marked';
 import { useEffect, useMemo, useState } from 'react';
-import logoOnLight from '@flipova/assets/visuals/logos/flipova-inline-color.png';
-import logoOnDark from '@flipova/assets/visuals/logos/flipova-inline-color-on-dark.png';
+import logoOnLight from '@flipova/assets/visuals/logos/clear/flipova-inline-color.svg';
+import logoOnDark from '@flipova/assets/visuals/logos/clear/flipova-inline-on-dark.svg';
 import { locales, useI18n } from '../i18n.js';
 import { BASE, byTag, constraints, example, fields, operations, resolve, samples, scopeOf, search, typeOf } from './openapi.js';
 
@@ -195,7 +195,7 @@ export default function ApiReference({ reference, snapshot }) {
         <a className="ref-logo" href="/" aria-label={t('apiref.home')}>
           <picture>
             <source media="(prefers-color-scheme: dark)" srcSet={logoOnDark} />
-            <img src={logoOnLight} width="500" height="500" alt="" />
+            <img src={logoOnLight} width="1190" height="307" alt="" />
           </picture>
         </a>
         <a className="ref-name" href="#/">API</a>

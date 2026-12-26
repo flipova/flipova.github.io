@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
-import { dictionaries, locales, sourceLocale } from '@flipova/languages/developers';
+import { dictionaries, locales } from '@flipova/languages/developers';
 import App from '../src/App.jsx';
 import { I18nProvider, initialLocale } from '../src/i18n.js';
 import { hero, projectById, projects, services, site } from '../src/links.js';
@@ -76,7 +76,7 @@ describe('the words', () => {
     expect(initialLocale(store('en'), ['fr-FR'])).toBe('en');
     expect(initialLocale(store(null), ['de-DE', 'en-GB'])).toBe('en');
     expect(initialLocale(store('xx'), ['fr-CA'])).toBe('fr');
-    expect(initialLocale(null, ['ja'])).toBe(sourceLocale);
+    expect(initialLocale(null, ['ja'])).toBe('en');
   });
 });
 
