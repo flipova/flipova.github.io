@@ -4,7 +4,7 @@ import { locales, sourceLocale, translator } from '@flipova/languages/developers
 export { locales };
 const KEY = 'flipova-locale';
 
-/** The locale to open with: the reader's last choice, else the browser's language, else the source locale. */
+/** The locale to open with: the reader's last choice, else the browser's language, else English. */
 export function initialLocale(storage = safeStorage(), languages = typeof navigator === 'undefined' ? [] : navigator.languages ?? []) {
   const saved = storage?.getItem(KEY);
   if (saved && locales.includes(saved)) return saved;
@@ -12,7 +12,7 @@ export function initialLocale(storage = safeStorage(), languages = typeof naviga
     const language = String(tag).toLowerCase().split('-')[0];
     if (locales.includes(language)) return language;
   }
-  return sourceLocale;
+  return locales.includes('en') ? 'en' : sourceLocale;
 }
 
 function safeStorage() {

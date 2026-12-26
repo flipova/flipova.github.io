@@ -76,7 +76,7 @@ describe('the words', () => {
     expect(initialLocale(store('en'), ['fr-FR'])).toBe('en');
     expect(initialLocale(store(null), ['de-DE', 'en-GB'])).toBe('en');
     expect(initialLocale(store('xx'), ['fr-CA'])).toBe('fr');
-    expect(initialLocale(null, ['ja'])).toBe(sourceLocale);
+    expect(initialLocale(null, ['ja'])).toBe('en');
   });
 });
 
