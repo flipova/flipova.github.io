@@ -48,6 +48,6 @@ services:
   - id: website
     url: https://flipova.fr
   - id: flippa
-    url: https://flipova.fr/flippa
+    url: https://flippa.flipova.fr
   - id: github
     url: https://github.com/flipova
