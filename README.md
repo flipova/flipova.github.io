@@ -2,6 +2,8 @@
 
 # flipova.github.io
 
+> Réglages à faire à la main, une fois par environnement : [SETUP.md](SETUP.md).
+
 The developer portal of Flipova, published at <https://flipova.github.io>: the open source projects Flipova
 publishes, how to install them, where their documentation and code are, their latest releases, and the public
 sites and services. Nothing private is shown.
