@@ -1,7 +1,6 @@
 import { Marked } from 'marked';
 import { useEffect, useMemo, useState } from 'react';
-import logoOnLight from '@flipova/assets/visuals/logos/clear/flipova-inline-color.svg';
-import logoOnDark from '@flipova/assets/visuals/logos/clear/flipova-inline-on-dark.svg';
+import Brand from '../Brand.jsx';
 import { locales, useI18n } from '../i18n.js';
 import { BASE, byTag, constraints, example, fields, operations, resolve, samples, scopeOf, search, typeOf } from './openapi.js';
 
@@ -192,12 +191,7 @@ export default function ApiReference({ reference, snapshot }) {
     <div className="ref">
       <a className="skip" href="#ref-content">{t('skip')}</a>
       <header className="ref-top">
-        <a className="ref-logo" href="/" aria-label={t('apiref.home')}>
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcSet={logoOnDark} />
-            <img src={logoOnLight} width="1190" height="307" alt="" />
-          </picture>
-        </a>
+        <Brand label={t('apiref.home')} />
         <a className="ref-name" href="#/">API</a>
         <button type="button" className="ref-menu-button" aria-expanded={menu} aria-controls="ref-nav" onClick={() => setMenu((m) => !m)}>{t('apiref.menu')}</button>
         <label className="ref-search">
