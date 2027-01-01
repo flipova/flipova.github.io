@@ -1,10 +1,9 @@
+import Brand from './Brand.jsx';
 import CopyCommand from './CopyCommand.jsx';
 import Icon from './Icon.jsx';
 import Projects from './Projects.jsx';
 import Releases from './Releases.jsx';
 import Services from './Services.jsx';
-import logoOnLight from '@flipova/assets/visuals/logos/clear/flipova-inline-color.svg';
-import logoOnDark from '@flipova/assets/visuals/logos/clear/flipova-inline-on-dark.svg';
 import { locales, useI18n } from './i18n.js';
 import { hero, projectById, site } from './links.js';
 
@@ -12,12 +11,7 @@ function Header() {
   const { t, locale, setLocale } = useI18n();
   return (
     <header className="top">
-      <a className="logo" href="/" aria-label={t('header.home')}>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcSet={logoOnDark} />
-          <img src={logoOnLight} width="1190" height="307" alt="" />
-        </picture>
-      </a>
+      <Brand label={t('header.home')} />
       <nav aria-label={t('header.language')} className="languages">
         {locales.map((code) => (
           <button key={code} type="button" lang={code} aria-pressed={code === locale} onClick={() => setLocale(code)}>
